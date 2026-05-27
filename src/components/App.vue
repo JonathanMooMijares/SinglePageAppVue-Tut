@@ -25,10 +25,11 @@ import axios from 'axios';
         data.forEach(crud => this.cruds.push(new Crud(crud)));
       },
       async actualizar(id, color) {
-        // To do
+        await axios.put(`http://localhost:8080/cruds/${id}`, { color });
+        this.cruds.find(crud => crud.id === id).color = color;
       },
       async eliminar(id) {
-        // To do
+        
       }
     },
     created(){
@@ -45,13 +46,13 @@ import axios from 'axios';
     <div class="heading">
       <h1>Cruds</h1>
     </div>
-    <crud-componente
+    <CrudComponente
       v-for="crud in cruds"
       v-bind="crud"
       :key="crud.id"
       @actualizar="actualizar"
       @eliminar="eliminar"
-    ></crud-componente>
+    ></CrudComponente>
     <div>
       <button @click="ver">Add</button>
     </div>
