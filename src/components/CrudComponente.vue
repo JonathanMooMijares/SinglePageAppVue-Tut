@@ -22,7 +22,7 @@ export default {
     },
     methods: {
         actualizar(val) {
-            this.$emit('actualizar', this.id, val.target.selectedOptions[0].value);
+            this.$emit('actualizar', this.id, val.target.selectedOptions[0].value, this.name);
         },
         eliminar() {
             this.$emit('eliminar', this.id);

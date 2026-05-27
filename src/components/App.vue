@@ -35,8 +35,9 @@ export default {
       const { data } = await axios.get('http://localhost:8080/cruds');
       data.forEach(crud => this.cruds.push(new Crud(crud)));
     },
-    async actualizar(id, color) {
-      await axios.put(`http://localhost:8080/cruds/${id}`, { color });
+    async actualizar(id, color, name) {
+      const actualizacionCrud = {color, name, id}
+      await axios.put(`http://localhost:8080/cruds/${id}`, actualizacionCrud);
       this.cruds.find(crud => crud.id === id).color = color;
     },
     async eliminar(id) {
