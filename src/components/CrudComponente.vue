@@ -13,7 +13,7 @@
           :selected="col === color ? 'selected' : ''"
         >{{ col | properCase }}</option>
       </select>
-      <button @click="del">Eliminar</button>
+      <button @click="eliminar">Eliminar</button>
     </div>
   </div>
 </template>
@@ -22,14 +22,14 @@
   export default {
     computed: {
       image() {
-        return `/images/${this.color}.png`;
+        return `./src/assets/image/${this.color}.png`;
       }
     },
     methods: {
       actualizar(val) {
         this.$emit('actualizar', this.id, val.target.selectedOptions[0].value);
       },
-      del() {
+      eliminar() {
         this.$emit('eliminar', this.id);
       }
     },
